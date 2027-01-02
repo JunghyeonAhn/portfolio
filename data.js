@@ -509,3 +509,36 @@ EXPERIENCE.en[0][3][0]="Built internal launch, CRM, ad and data pipelines with g
 COLLECT.ko.rows.push(["버튜버 유튜브 댓글","약 11만 건 → 정제 7.7만 건","팬덤 말투 광고 카피 초안",""]);
 COLLECT.en.rows.push(["VTuber YouTube comments","~110,000, cleaned to 77,000","Draft ad copy in the fandom's tone",""]);
 })();
+
+/* Jan 2, 2027: course error report box, in testing. No results are claimed. Public copies of the diagrams leave out how requests are verified. */
+(()=>{const R={id:"report-box",cat:"automation",featured:0,images:[],demo:null,tools:"HTML · JavaScript · Cloudflare Workers · Google Apps Script · Google Sheets · Slack API · Dropbox API",
+ko:{org:"콜로소",status:"진행 중",t:"강의 오류 제보함: 접수부터 담당 팀 전달까지",s:"강의 영상과 자료의 오류 제보를 한 화면에서 받아, 담당 팀 슬랙으로 바로 보내는 도구를 만들고 있습니다.",
+p:"강의 오류 제보가 상담 채널, 외부 커뮤니티, 연사 문의로 흩어져 들어왔습니다. 전담 인력이 없어도 접수에서 수정 요청까지 이어지는 통로가 필요했습니다.",
+r:"PM으로 접수 항목, 팀별 전달 규칙, 처리 흐름을 정하고 접수 화면부터 슬랙 전달까지 구축하고 있습니다.",
+b:["강의·회차, 문제 유형, 위치·내용, 제출로 이어지는 4단계 접수 화면","강의·회차·자료는 시트 데이터로 채운 목록에서 선택","문제 유형에 따라 영상팀, 디자인팀, 기획, 연사 확인으로 나눠 슬랙 전달","슬랙 스레드에 상세 내용과 강의 원본 폴더 링크 첨부","발송에 실패한 건은 매시 다시 발송","접수 후 체감 난이도와 화면 이탈 지점 기록"],
+o:["접수부터 담당 팀 슬랙 전달까지 테스트 운영 중","고객에게 노출하기 전이라 아직 성과 수치는 없음"],
+d:["제보자가 강의명을 직접 쓰지 않고 목록에서 고르게 해, 어느 강의 문제인지 바로 알 수 있게 했습니다.","담당자를 확실히 찾지 못하면 태그 없이 '확인 필요'로 팀 채널에 보내, 엉뚱한 사람을 부르지 않게 했습니다.","슬랙 발송이 실패해도 접수 기록은 남기고, 실패한 건만 다시 보냅니다.","원본 강의 데이터는 읽기만 하고, 제보 기록은 별도 시트에 쌓습니다."]},
+en:{org:"Coloso",status:"In progress",t:"Course error reports: from form to the right team",s:"Building one place to report errors in course videos and materials, with each report sent straight to the right team on Slack.",
+p:"Error reports came in through support chat, outside communities and instructors. They needed one route from report to fix that runs without a dedicated person.",
+r:"As PM, I set the form fields, the routing rules and the handling process, and I am building it from the form to the Slack message.",
+b:["Four-step form: course and lesson, problem type, place and details, submit","Courses, lessons and files are picked from lists filled by sheet data","Reports go to video, design, planning or an instructor check, depending on the problem type","The Slack thread carries the details and a link to the course's source folder","Failed messages are sent again every hour","Records perceived difficulty and where people leave the form"],
+o:["In testing, from the form to the team's Slack channel","Not shown to customers yet, so there are no results to report"],
+d:["Reporters pick the course from a list instead of typing it, so the team knows at once which course has the problem.","If the owner cannot be matched with certainty, the message goes to the team channel marked \"needs checking\", without tagging anyone.","If Slack fails, the report is still saved and only the failed message is sent again.","Source course data is read-only; reports are stored in a separate sheet."]}};
+PROJECTS.push(R);
+FLOWS["report-box"]=[
+["h","","Report","A learner or instructor fills in a four-step form.","제보","수강생이나 연사가 4단계 화면에 입력합니다."],
+["c","Cloudflare Workers · Apps Script","Check","Required fields and possible duplicates are checked.","입력 검증","필수값과 중복 의심 여부를 확인합니다."],
+["a","Google Sheets","Save","Each report gets a number and one row.","접수 기록","접수번호를 발급하고 한 행으로 남깁니다."],
+["a","Slack API","Send to the team","Routed by problem type.","담당 팀 전달","문제 유형에 맞는 팀 채널로 보냅니다."],
+["h","","Fix","The team opens the source folder and fixes it.","수정","담당 팀이 원본 폴더를 열어 수정합니다."],
+["o","","Close and reply","Status is recorded; reporters who agreed are told.","처리·안내","상태를 기록하고, 동의한 제보자에게 알립니다."]];
+DIAGRAMS["report-box"]={
+ko:[["dg-report-box-1","전체 흐름","제보 접수, 검증과 저장, 담당 팀 전달, 처리와 안내까지의 전체 흐름",1440,1240],
+["dg-report-box-2","실행 시간표","제출 즉시 실행되는 일과 예약 작업을 정리한 시간표",1440,1080],
+["dg-report-box-3","판단 로직","제보를 거르는 단계와 받는 팀·담당자를 정하는 규칙",1440,1330],
+["dg-report-box-4","데이터와 실패 대응","데이터가 쌓이는 곳과 실패했을 때의 동작",1440,1310]],
+en:[["dg-report-box-1-en","Full pipeline","From the report form through checks, saving and Slack delivery to the fix and reply",1440,1240]]};
+PROJECT_ORDER.splice(PROJECT_ORDER.indexOf("best-creative"),0,"report-box");
+LISTED.splice(0,LISTED.length,...PROJECT_ORDER.map(id=>PROJECTS.find(p=>p.id===id)));
+LISTED.forEach((p,k)=>{p.rank=k+1;p.featured=k<4?1:0});
+})();

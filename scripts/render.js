@@ -73,7 +73,7 @@ function career(l){
   const course=EDUCATION[l].find(e=>/^LG/.test(e[0])),award=EDUCATION[l].find(e=>course&&e[1]===course[0]);
   const between=course?`<a class="job-mid" href="${projUrl(l,"lg-thinq")}"><h3>${esc(course[0])}</h3><span>${esc(award?award[0]:course[1])}</span><time>${esc(course[2])}</time></a>`:"";
   const job=e=>{const own=LISTED.filter(p=>at(e,p)),rest=own.filter(p=>!p.featured);
-    return `<article class="job"><div class="job-h"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><time>${esc(e[2])}</time></div><div class="job-b"><ul>${lis(e[3])}</ul>${rest.length?`<h4>${rest.length<own.length?U.moreWork:U.projects}</h4><ul class="plinks">${rest.map(p=>`<li><a href="${projUrl(l,p.id)}"><b>${esc(p[l].t)}</b><span><em>${esc(p[l].m[0])}</em> ${esc(p[l].m[1])}</span></a></li>`).join("")}</ul>`:""}</div></article>`};
+    return `<article class="job"><div class="job-h"><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><time>${esc(e[2])}</time></div><div class="job-b"><ul>${lis(e[3])}</ul>${rest.length?`<h4>${rest.length<own.length?U.moreWork:U.projects}</h4><ul class="plinks">${rest.map(p=>`<li><a href="${projUrl(l,p.id)}"><b>${esc(p[l].t)}</b><span>${p[l].m?`<em>${esc(p[l].m[0])}</em> ${esc(p[l].m[1])}`:esc(p[l].status||"")}</span></a></li>`).join("")}</ul>`:""}</div></article>`};
   const old=e=>`<details class="job-old"><summary><h3>${esc(e[0])}</h3><span>${esc(e[1])}</span><time>${esc(e[2])}</time></summary><ul>${lis(e[3])}</ul></details>`;
   return `<section class="band alt" id="experience"><div class="wrap"><h2>${U.experience}</h2><div class="intro">${PROFILE[l].about.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
 ${job(E[0])}
