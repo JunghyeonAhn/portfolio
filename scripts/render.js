@@ -83,7 +83,9 @@ ${E.slice(2).map(old).join("\n")}
 <div class="center" id="more"><a class="btn line" href="${listUrl(l)}">${U.viewProjects}</a></div></div></section>`;
 }
 
-const products=l=>{const U=UI[l];return `<div class="prods">${PRODUCTS.map(p=>{const t=p[l];return `<article class="prod"><h3>${esc(t.t)}</h3><p>${esc(t.s)}</p><ul>${lis(t.b)}</ul><div class="actions"><a class="btn line" href="${projUrl(l,p.id)}">${U.details}</a><a class="btn line" href="${p.link}"${ext}>${U.visit}</a></div></article>`}).join("")}</div>`};
+/* The picture is the link to the live service. Its address below the picture shows that it opens the site. */
+const thumb=(p,l)=>`<a class="thumb" href="${p.link}"${ext} aria-label="${esc(p[l].t)}: ${UI[l].visit}"><img src="assets/project-images/public/thumb-${p.id}.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"><span>${esc(p.link.replace(/^https?:\/\/|\/$/g,""))}</span></a>`;
+const products=l=>{const U=UI[l];return `<div class="prods">${PRODUCTS.map(p=>{const t=p[l];return `<article class="prod">${thumb(p,l)}<h3>${esc(t.t)}</h3><p>${esc(t.s)}</p><div class="actions"><a class="btn line" href="${projUrl(l,p.id)}">${U.details}</a></div></article>`}).join("")}</div>`};
 
 /* The degree comes first, courses and awards follow. The LG award links to the project that won it. */
 function education(l){
@@ -156,7 +158,7 @@ function detailBody(p,l){
 <p class="eyebrow">${esc(t.org)} · ${U.cats[p.cat]}${t.status?` · <span class="st">${esc(t.status)}</span>`:""}</p><h1>${esc(t.t)}</h1><p class="lead">${esc(t.s)}</p>
 <div class="brief"><section class="br-r"><h2>${U.result}</h2>${metric(t)}<ul>${lis(t.o)}</ul></section>
 <div class="br-f"><section><h2>${U.problem}</h2><p>${esc(t.p)}</p></section><section><h2>${U.role}</h2><p>${esc(t.r)}</p></section><section><h2>${U.tools}</h2><p>${esc(p.tools)}</p></section></div></div>
-${p.link?`<div class="center"><a class="btn" href="${p.link}"${ext}>${U.visit}</a></div>`:""}
+${p.link?thumb(p,l):""}
 ${flowBox(p,l)}
 ${diagrams(p,l)}
 ${demo(p,l)}

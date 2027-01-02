@@ -118,8 +118,14 @@ small{font:500 13px/1.5 var(--font);color:var(--muted)}
 .prod{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-lg);padding:28px 32px 32px}
 .prod h3{font-size:22px}
 .prod p{margin:6px 0 0}
-.prod ul{margin:14px 0 24px;padding-left:18px}
-.prod .actions{margin-top:auto}
+.prod .thumb{margin-bottom:20px}
+.prod .actions{margin-top:auto;padding-top:20px}
+.thumb{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-strong);background:var(--canvas);color:var(--ink);text-decoration:none}
+.thumb img{display:block;width:100%;height:auto;transition:opacity .15s}
+.thumb span{display:block;padding:11px 16px;border-top:1px solid var(--line-strong);font:600 14px/1.4 var(--font)}
+.thumb:hover span{text-decoration:underline;text-underline-offset:4px}
+.thumb:hover img{opacity:.9}
+.case>.thumb{max-width:760px;margin-top:32px}
 .prod .btn.line{background:var(--canvas)}
 
 /* Skills */
